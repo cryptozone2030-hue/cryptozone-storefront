@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoZone 2030 | Premium Digital Assets & Custom Solutions</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --primary-glow: #1de681;
+            --secondary-color: #0a1c4c;
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-blue: #00d2ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(29, 230, 129, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(10, 28, 76, 0.2), transparent 25%);
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-right: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-glow);
+        }
+
+        .store-btn {
+            background: linear-gradient(45deg, var(--primary-glow), #00b861);
+            color: #000 !important;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold !important;
+            box-shadow: 0 0 10px rgba(29, 230, 129, 0.3);
+        }
+
+        .store-btn:hover {
+            box-shadow: 0 0 20px rgba(29, 230, 129, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, var(--primary-glow), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            background: transparent;
+            border: 1px solid var(--primary-glow);
+            color: var(--primary-glow);
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: var(--primary-glow);
+            color: var(--bg-color);
+            box-shadow: 0 0 30px rgba(29, 230, 129, 0.4);
+        }
+
+        .btn-primary {
+            background: var(--primary-glow);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(29, 230, 129, 0.2);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 5%;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-item {
+            background: var(--glass-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-blue);
+            transition: transform 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .service-item h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .service-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 80px 5%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-glow);
+        }
+
+        .card-tag {
+            font-size: 0.8rem;
+            color: var(--primary-glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        .buy-btn {
+            background: var(--text-main);
+            color: var(--bg-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .buy-btn:hover {
+            background: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(29, 230, 129, 0.4);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 5%;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(10, 28, 76, 0.5), transparent 60%);
+        }
+
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 50px 30px;
+            border-radius: 20px;
+        }
+
+        .contact-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .email-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-glow);
+            color: var(--bg-color);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .email-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(29, 230, 129, 0.5);
+            color: #000;
+        }
+
+        /* Responsive Design (Mobile Support) */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                margin-right: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 20px;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CryptoZone <span>2030</span></div>
+        <div class="nav-links">
+            <a href="#services">Custom Services</a>
+            <a href="#products">Digital Assets</a>
+            <a href="#contact">Contact Me</a>
+            <a href="https://useful.sell.app" target="_blank" class="store-btn">Visit My Store</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Engineering the Future of Digital Assets</h1>
+        <p>Elite codebases, cutting-edge UI/UX, and complex automation tools. Browse my ready-to-deploy products or request a custom digital masterpiece tailored to your exact business needs.</p>
+        <div class="btn-group">
+            <a href="#products" class="btn btn-primary">Explore Products</a>
+            <a href="#contact" class="btn">Request Custom Code</a>
+        </div>
+    </header>
+
+    <section id="services" class="services-section">
+        <h2 class="section-title">What I Can Build For You</h2>
+        <p class="section-subtitle">Need something unique? I specialize in turning complex ideas into scalable digital reality.</p>
+        
+        <div class="services-grid">
+            <div class="service-item">
+                <h4>🤖 Advanced Telegram/Discord Bots</h4>
+                <p>AI-integrated community management, automated payment gateways, and trading signal bots.</p>
+            </div>
+            <div class="service-item">
+                <h4>🌐 Full-Stack Web App Development</h4>
+                <p>High-performance web applications using React, Next.js, Node.js with secure database architectures.</p>
+            </div>
+            <div class="service-item">
+                <h4>⛓️ Web3 & Crypto Integration</h4>
+                <p>Connecting traditional websites to decentralized networks, crypto payment gateways, and smart contracts.</p>
+            </div>
+            <div class="service-item">
+                <h4>⚙️ Custom Scripts & Automation</h4>
+                <p>Python/Node.js scripts to automate boring tasks, scrape data, or manage your server infrastructure.</p>
+            </div>
+            <div class="service-item">
+                <h4>🎨 UI/UX & Digital Templates</h4>
+                <p>Pixel-perfect, modern, and high-converting frontend templates tailored to your brand identity.</p>
+            </div>
+            <div class="service-item">
+                <h4>🛡️ Bug Fixing & Code Refactoring</h4>
+                <p>Got a broken script? I can debug, optimize, and breathe life back into your legacy code.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <h2 class="section-title">Ready-to-Deploy Assets</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <span class="card-tag">Telegram Bot</span>
+                <h3>Taarofou Advanced Core</h3>
+                <p>A smart algorithm for Telegram community management, ready for cloud deployment with a connected Web UI dashboard and secure database.</p>
+                <div class="card-footer">
+                    <span class="price">$150.00</span>
+                    <a href="https://useful.sell.app" target="_blank" class="buy-btn">Buy on Sell.app</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">Web UI Template</span>
+                <h3>Useful Storefront</h3>
+                <p>High-performance e-commerce template built on React/Next.js. Supports Web3 wallets and optimized for selling digital goods.</p>
+                <div class="card-footer">
+                    <span class="price">$85.00</span>
+                    <a href="https://useful.sell.app" target="_blank" class="buy-btn">Buy on Sell.app</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">Technical Docs</span>
+                <h3>Web3 Integration Guide</h3>
+                <p>Comprehensive architectural guide for integrating decentralized payment gateways and activating smart contracts in traditional web apps.</p>
+                <div class="card-footer">
+                    <span class="price">$50.00</span>
+                    <a href="https://useful.sell.app" target="_blank" class="buy-btn">Buy on Sell.app</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-box">
+            <h2>Have a Custom Project in Mind?</h2>
+            <p>Whether you need a complex automated bot, a custom web application, or specific digital assets, I am here to bring your vision to life. Let's discuss your requirements!</p>
+            <a href="mailto:moqitalghozi@gmail.com?subject=Custom Digital Product Request" class="email-btn">
+                ✉️ Email Me Your Idea
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
